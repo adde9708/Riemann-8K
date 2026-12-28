@@ -10,9 +10,9 @@ After fine-tuning on Riemann-8K, **Qwen3.8-27B solves more problems in one attem
 
 ## Model and dataset
 
-We have released both resources on HuggingFace alongside the paper.
+We have released both resources on Hugging Face alongside the paper.
 
-| Resource | HuggingFacce |
+| Resource | Hugging Face |
 | --- | --- |
 | Fine-tuned model | [Qwen3.8-27B-Riemann-8K](https://huggingface.co/WaltonFuture/Qwen3.8-27B-Riemann-8K) |
 | Training data | [Riemann-8K-SFT](https://huggingface.co/datasets/WaltonFuture/Riemann-8K-SFT) |
@@ -21,10 +21,11 @@ We have released both resources on HuggingFace alongside the paper.
 
 Consider a theorem about integer powers in an ultrametric normed field. Given $\lVert u-1\rVert \lt 1$, prove that $\lVert u^i-1\rVert \leq \lVert u-1\rVert$ for every integer $i$. An earlier lemma already covers natural exponents. How should the proof handle negative powers?
 
-We turn this theorem into three exercises. The first asks for a full proof. The second starts after the proof has established that $u$ is nonzero and has norm one. The third gives hints about which lemmas to use. Together, these prompts yield **seven verified solutions** to the same theorem.
+We turn this theorem into three exercises. The first asks for a full proof. The second starts after the proof has established that $u$ is nonzero and has norm one. The third gives hints about which lemmas to use. Two full proofs, three continuations and two proofs with hints give **seven verified solutions** to the same theorem.
 
-Two other exercise types ask the model to supply a useful intermediate lemma or repair a failed proof. The table shows how often each type occurs across Riemann-8K.
+The [quick start](https://huggingface.co/datasets/WaltonFuture/Riemann-8K-SFT#quick-start) reconstructs one of these proofs from the first row of the dataset. It appends the model’s `completion` to the supplied `proof_prefix` verbatim.
 
+Two other exercise types ask the model to supply a useful intermediate lemma or repair a failed proof. The [dataset table](https://huggingface.co/datasets/WaltonFuture/Riemann-8K-SFT#data-format) lists the prompt format, answer format and counts for all five types.
 
 ## How we verify solutions
 
@@ -54,10 +55,11 @@ We sample four proofs per problem. **Pass@1** is the fraction of attempts accept
 ## Citation
 
 ```bibtex
-@article{wei2026riemann8k,}
-  title  = {{Riemann-8K}: Mining a Riemann Hypothesis Formalization for High-Quality Verified Training Data},
-  author = {Wei, Lai and Zou, Xiangyu and Kong, Linghe and Huang, Weiran},
-  year   = {2026},
-  journal = {arXiv preprint arXiv:2612.32252}
+@article{wei2026riemann8k,
+  title   = {{Riemann-8K}: Mining a {Riemann Hypothesis} Formalization for High-Quality Verified Training Data},
+  author  = {Wei, Lai and Zou, Xiangyu and Kong, Linghe and Huang, Weiran},
+  journal = {arXiv preprint arXiv:2612.32252},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.32252}
 }
 ```
