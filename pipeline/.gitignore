@@ -1,0 +1,8 @@
+__pycache__/
+.ruff_cache/
+build/
+*.olean
+*.ilean
+*.pyc
+.env
+.env.*

@@ -17,13 +17,26 @@ We have released both resources on Hugging Face alongside the paper.
 | Fine-tuned model | [Qwen3.8-27B-Riemann-8K](https://huggingface.co/WaltonFuture/Qwen3.8-27B-Riemann-8K) |
 | Training data | [Riemann-8K-SFT](https://huggingface.co/datasets/WaltonFuture/Riemann-8K-SFT) |
 
+## Turn a Lean theorem into training examples
+
+Try the [runnable example](pipeline/) with Python 3.10+ and Lean 4.33.1. It runs locally on CPU without a model or API key.
+
+```bash
+cd pipeline
+python3 pipeline.py demo
+```
+
+The demo turns [one theorem](pipeline/examples/Swap.lean) into five exercises. Lean checks the supplied solutions, and the pipeline exports **7 accepted conversations** to `build/train.messages.jsonl`. Read `build/receipts.jsonl` to see why six other candidates failed. One proves the target but never uses the intermediate lemma it was asked to supply.
+
+The [walkthrough](pipeline/README.md) shows how to use your own theorem or connect a teacher model. The small example uses hand-written candidates to make the checks reproducible. The full training data are available [on Hugging Face](https://huggingface.co/datasets/WaltonFuture/Riemann-8K-SFT).
+
 ## How one theorem becomes several exercises
 
 Consider a theorem about integer powers in an ultrametric normed field. Given $\lVert u-1\rVert \lt 1$, prove that $\lVert u^i-1\rVert \leq \lVert u-1\rVert$ for every integer $i$. An earlier lemma already covers natural exponents. How should the proof handle negative powers?
 
 We turn this theorem into three exercises. The first asks for a full proof. The second starts after the proof has established that $u$ is nonzero and has norm one. The third gives hints about which lemmas to use. Two full proofs, three continuations and two proofs with hints give **seven verified solutions** to the same theorem.
 
-The [quick start](https://huggingface.co/datasets/WaltonFuture/Riemann-8K-SFT#quick-start) reconstructs one of these proofs from the first row of the dataset. It appends the model’s `completion` to the supplied `proof_prefix` verbatim.
+To [reconstruct all seven proofs in Figure 1](pipeline/README.md#reproduce-figure-1), run `python3 pipeline/paper_example.py train.messages.jsonl` from the repository root with the original [training file](https://huggingface.co/datasets/WaltonFuture/Riemann-8K-SFT/tree/main). This also reproduces the exercise counts from the public messages. Each continuation appends the model’s `completion` to the supplied `proof_prefix` verbatim.
 
 Two other exercise types ask the model to supply a useful intermediate lemma or repair a failed proof. The [dataset table](https://huggingface.co/datasets/WaltonFuture/Riemann-8K-SFT#data-format) lists the prompt format, answer format and counts for all five types.
 

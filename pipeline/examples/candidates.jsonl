@@ -1,0 +1,13 @@
+{"kind":"whole","answer":"Nat.add_left_comm a b c","explanation":"Left commutativity swaps the two outer summands while preserving the tail."}
+{"kind":"whole","answer":"by\n  rw [← Nat.add_assoc, Nat.add_comm a b, Nat.add_assoc]","explanation":"Associate to the left, swap the first pair and associate back to the right."}
+{"kind":"plan","answer":{"proof":"by\n  exact (Nat.add_assoc a b c).symm.trans ((congrArg (fun n => n + c) (Nat.add_comm a b)).trans (Nat.add_assoc b a c))"},"explanation":"Transport the equality of the two sums through addition of c, with associativity on either side."}
+{"kind":"resume","answer":{"completion":"  rw [← Nat.add_assoc, step, Nat.add_assoc]"},"explanation":"The local equality applies once a and b are grouped."}
+{"kind":"resume","answer":{"completion":"  exact (Nat.add_assoc a b c).symm.trans ((congrArg (fun n => n + c) step).trans (Nat.add_assoc b a c))"},"explanation":"The prefix supplies step. Congruence lifts it to the left-associated sums."}
+{"kind":"discover","answer":{"proposition":"a + b = b + a","proof":"Nat.add_comm a b","continuation":"rw [← Nat.add_assoc, p2_bridge, Nat.add_assoc]"},"explanation":"The missing equality exchanges a and b. Regrouping lets it rewrite the original goal."}
+{"kind":"repair","answer":{"proof":"by\n  exact Nat.add_left_comm a b c"},"explanation":"Reflexivity cannot swap variables. Left commutativity matches the statement."}
+{"kind":"whole","answer":"by rfl","explanation":"This negative control tries reflexivity on unequal expressions."}
+{"kind":"whole","answer":"by sorry","explanation":"This control introduces an unapproved axiom."}
+{"kind":"discover","answer":{"proposition":"a = a","proof":"rfl","continuation":"exact Nat.add_left_comm a b c"},"explanation":"This proof closes the goal without using the proposed intermediate fact."}
+{"kind":"whole","answer":"Nat.add_left_comm a b c\ntheorem extra : True := True.intro","explanation":"This candidate appends a second declaration."}
+{"kind":"whole","answer":"Nat.add_left_comm a b c","explanation":"Left commutativity swaps the two outer summands while preserving the tail."}
+{"kind":"repair","answer":{"proof":"Nat.add_left_comm a b c"},"explanation":"This candidate carries an outdated prompt identifier.","stale":true}

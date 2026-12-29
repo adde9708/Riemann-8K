@@ -1,0 +1,80 @@
+{
+  "file_sha256": "0df6543e2bc6038adc3c48a75c7833c5bb9b4e290e53e46ada413e1315cbcd7f",
+  "context_count": 4139,
+  "exercises": 4782,
+  "demonstrations": 8058,
+  "multi_solution_exercises": 2561,
+  "by_kind": {
+    "whole": {
+      "exercises": 3976,
+      "demonstrations": 6176
+    },
+    "plan": {
+      "exercises": 514,
+      "demonstrations": 1186
+    },
+    "resume": {
+      "exercises": 263,
+      "demonstrations": 630
+    },
+    "discover": {
+      "exercises": 21,
+      "demonstrations": 44
+    },
+    "repair": {
+      "exercises": 8,
+      "demonstrations": 22
+    }
+  },
+  "figure1": [
+    {
+      "id": "d63e484b3cd029881235d952013253902a0fe2687546bd8c9d3f5c96cf14f634",
+      "kind": "resume",
+      "line": 1,
+      "file": "resume_d63e484b3cd0.lean",
+      "source_sha256": "2dda6c6e5d36d8cf472ce5651d1308357dad1accd637a76699d1e2051e1ff2c3"
+    },
+    {
+      "id": "135f8e8a3fac8a2d0d53a85038a98f83e59d7a02a99e1c052e0b1a4ecb40c3dc",
+      "kind": "resume",
+      "line": 69,
+      "file": "resume_135f8e8a3fac.lean",
+      "source_sha256": "96493ab67238a2024d6d7380360a8c3c2176ed97eab69480f22570c674cb012e"
+    },
+    {
+      "id": "18f6f55d4a06f31336a5bff8dbdc534bc9317eb3ce392b38e011040826cded59",
+      "kind": "resume",
+      "line": 77,
+      "file": "resume_18f6f55d4a06.lean",
+      "source_sha256": "7594a08d7c41078d23e9976688c7b5272a3b49a7ce5e7577c40d6ebe0c720108"
+    },
+    {
+      "id": "b58def9a923ceec6a4ce8d9bc0bf37e76cfea80e361fb87615a1f4594e661a8e",
+      "kind": "plan",
+      "line": 5735,
+      "file": "plan_b58def9a923c.lean",
+      "source_sha256": "39f160d4e16614ef98eda760abe3d9853b0e2de074b10131956f1807fdd9bb81"
+    },
+    {
+      "id": "1e09924a7632f8fa3c4265132237f729aca8479487145c713f8ad76e9ff94798",
+      "kind": "whole",
+      "line": 7634,
+      "file": "whole_1e09924a7632.lean",
+      "source_sha256": "e5ada72f5eeda65c490238859270cd27a6e341c6095257f5b1bbc418b789a02a"
+    },
+    {
+      "id": "4c9ae643539df70fd88fcc6f808713352fad4f16adc6ce00fb1448c1f64c23ed",
+      "kind": "whole",
+      "line": 7648,
+      "file": "whole_4c9ae643539d.lean",
+      "source_sha256": "621d8c1365efe4f6ba47b037090d5ea10ffedec72f477cac0bd7e41d25436774"
+    },
+    {
+      "id": "5c606380b7577eba708dac87aac12a5d870acfb9725bb721cd4d9b45bbf4f50a",
+      "kind": "plan",
+      "line": 8001,
+      "file": "plan_5c606380b757.lean",
+      "source_sha256": "5e56d63a443ecdb059f11cf1aececec16713a90a23adb1f490abe6ebbae7a359"
+    }
+  ]
+}
