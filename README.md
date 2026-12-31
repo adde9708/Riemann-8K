@@ -49,7 +49,7 @@ Two other exercise types ask the model to supply a useful intermediate lemma or 
 
 ## Results
 
-Qwen3.8-27B’s average pass@4 more than doubles, from **22.45% to 46.38%**.
+[Table 2 of our paper](https://arxiv.org/pdf/2612.32252#page=4) reports results for Qwen3.8-27B, Muse-Glimmer-30B, and Gemma-4-26B-A4B-it. For Qwen3.8-27B, average pass@4 more than doubles, from **22.45% to 46.38%**.
 
 | Benchmark | Original pass@1 | Riemann-8K pass@1 | Original pass@4 | Riemann-8K pass@4 |
 | :--- | ---: | ---: | ---: | ---: |
@@ -60,6 +60,10 @@ Qwen3.8-27B’s average pass@4 more than doubles, from **22.45% to 46.38%**.
 | **Average** | **15.41%** | **34.50%** | **22.45%** | **46.38%** |
 
 We sample four proofs per problem. **Pass@1** is the fraction of attempts accepted by Lean. **Pass@4** is the fraction of problems with at least one accepted proof. The average gives each benchmark equal weight.
+
+### Independent results on Dory 2.0 4B
+
+[NVIDIA’s NeMo AutoModel guide](https://docs.nvidia.com/nemo/automodel/recipes-e2e-examples/dory2-riemann) shows how to fine-tune Dory 2.0 4B on Riemann-8K and evaluate it before and after training. NVIDIA reports gains on all four Lean benchmarks after one epoch. Macro pass@1 rose from **5.25% to 13.09%** and macro pass@4 from **10.79% to 20.96%**. The NVIDIA run used the full public splits of DeepSeek-ProverBench and FATE-M.
 
 ## Contact
 
